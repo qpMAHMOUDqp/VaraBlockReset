@@ -1,0 +1,41 @@
+# ╔══════════════════════════════════════════════════════════╗
+# ║   ✦  VaraBlockReset  -  messages.yml                      ║
+# ╚══════════════════════════════════════════════════════════╝
+#
+#  Format: MiniMessage  ->  https://docs.advntr.dev/minimessage/format
+#  Old codes (&a, &l, &#RRGGBB) also work.
+#  The black text shadow is added automatically (config.yml -> text-shadow).
+#  Set a message to "" to turn it off.
+#
+#  Vara style: one accent colour per message (aqua #4FD8FF for the reset),
+#  white body text, grey ▶ arrows and | separators.
+
+# Put in front of messages sent to one player (not broadcasts / action bar)
+prefix: "<#4FD8FF><b>RESET</b> <#AAAAAA>▶ <white>"
+
+# ── broadcasts ────────────────────────────────────────────────
+warning: "<#4FD8FF>⌛ <white>Placed blocks reset in <#4FD8FF>%time%<white>!"
+started: "<#4FD8FF>⌛ <white>Resetting <#4FD8FF>%count% <white>placed blocks..."
+finished: "<#5CF0A0>✔ <white>Block reset done! <#5CF0A0>%count% <white>blocks restored."
+
+# ── players ───────────────────────────────────────────────────
+break-not-allowed: "<#FF4D4D>✖ <white>You can only break <#FF4D4D>placed blocks <white>and <#FF4D4D>mine blocks<white>!"
+time: "<#4FD8FF>⌚ <white>Next block reset in <#4FD8FF>%time%<white>."
+no-permission: "You don't have <#FF4D4D>permission <white>to do that!"
+
+# ── admin ─────────────────────────────────────────────────────
+nothing: "There are no placed blocks to reset."
+stats: "Tracked: <#4FD8FF>%count% <#AAAAAA>| <white>Interval: <#4FD8FF>%interval% <#AAAAAA>| <white>Next: <#4FD8FF>%time%"
+interval-set: "Reset interval set to <#4FD8FF>%interval%<white>. Next reset in <#4FD8FF>%time%<white>."
+already-running: "A reset is <#FF4D4D>already running<white>!"
+usage-interval: "Usage: <#4FD8FF>/%label% interval <time> <#AAAAAA>(e.g. 15m, 1h30m)"
+invalid-time: "<#FF4D4D>%input% <white>is not a valid time! Use e.g. <#4FD8FF>30m <white>or <#4FD8FF>1h30m<white>."
+reset-disabled: "The block reset is <#FF4D4D>turned off <white>in config.yml!"
+reloaded: "config.yml and messages.yml <#5CF0A0>reloaded<white>!"
+help:
+  - "<gradient:#FF8FD4:#FF1A8C>⌛ <b>BLOCK RESET</b> ⌛</gradient>"
+  - "<#AAAAAA>▶ <#4FD8FF>/%label% now <#AAAAAA>| <white>reset all placed blocks now"
+  - "<#AAAAAA>▶ <#4FD8FF>/%label% stats <#AAAAAA>| <white>tracked blocks and timer"
+  - "<#AAAAAA>▶ <#4FD8FF>/%label% time <#AAAAAA>| <white>time until the next reset"
+  - "<#AAAAAA>▶ <#4FD8FF>/%label% interval <time> <#AAAAAA>| <white>change the interval"
+  - "<#AAAAAA>▶ <#4FD8FF>/%label% reload <#AAAAAA>| <white>reload config and messages"

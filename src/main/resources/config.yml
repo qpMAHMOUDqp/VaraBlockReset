@@ -1,0 +1,72 @@
+# ╔══════════════════════════════════════════════════════════╗
+# ║                    ✦  V A R A  ✦                          ║
+# ║              VaraBlockReset  -  config.yml                ║
+# ╚══════════════════════════════════════════════════════════╝
+#
+#  Messages are in messages.yml.  Saved blocks are in data.txt (don't edit while running).
+#  /blockreset reload  reloads both files.
+
+# Solid shadow added behind every message. Hex colour, or "" to turn it off.
+text-shadow: "#000000"
+
+
+# ──────────────────────────────────────────────────────────────
+#  ⌛ BLOCK RESET
+#  Removes every block players placed, on a timer. Whatever was there
+#  before (air, water, grass...) is put back.
+# ──────────────────────────────────────────────────────────────
+block-reset:
+  enabled: true
+
+  # Time between resets:  30m, 1h, 1h30m, 900 (seconds). Minimum 1m.
+  interval: 15m
+
+  # Seconds before a reset when a warning is broadcast (skipped when nothing is placed)
+  warn-times: [60, 30, 10, 5, 4, 3, 2, 1]
+
+  # Blocks restored per tick (higher = faster, but more lag). Minimum 10.
+  blocks-per-tick: 500
+
+  # Blocks placed inside these WorldGuard regions are never tracked (needs WorldGuard)
+  protected-regions:
+    - spawn
+
+  # Worlds where nothing is tracked
+  disabled-worlds: []
+
+  # Creative players' changes are part of the map: never reset, and blocks they
+  # replace or break are no longer reset either. Use this to edit the map.
+  # (The permission varablockreset.permanent does the same in any gamemode.)
+  creative-changes-are-permanent: true
+
+  # Extra tracking
+  track-buckets: true          # water / lava placed with buckets
+  track-liquid-flow: true      # liquid flowing out of those buckets
+  track-pistons: true          # player blocks moved by pistons
+  track-falling-blocks: true   # player sand / gravel that falls
+
+
+# ──────────────────────────────────────────────────────────────
+#  ⛏ BREAK RESTRICTION
+#  Players can ONLY break:
+#    - blocks placed by players (the ones the block reset removes)
+#    - blocks inside CataMines mines   (allow-mine-blocks)
+#    - blocks inside allowed-regions   (WorldGuard)
+#  Everything else (the map, natural blocks) can't be broken.
+#  Bypass: permission varablockreset.break.bypass, or creative (creative-bypass).
+# ──────────────────────────────────────────────────────────────
+break-restriction:
+  enabled: true
+  creative-bypass: true
+  allow-mine-blocks: true
+
+  # WorldGuard regions where players may break anything
+  allowed-regions: []
+
+  # Only restrict breaking in these worlds ([] = every world)
+  worlds: []
+
+  # How the "can't break" message is shown: CHAT or ACTIONBAR
+  warning-type: ACTIONBAR
+  # Time between two warnings to the same player (milliseconds)
+  warning-cooldown-ms: 1500

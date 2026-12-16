@@ -1,0 +1,24 @@
+name: VaraBlockReset
+version: 1.0.0
+main: com.vara.blockreset.VaraBlockReset
+api-version: '1.21'
+author: Vara
+description: Removes every block players placed on a timer, and only lets players break placed blocks and mine blocks
+softdepend: [WorldGuard, PlaceholderAPI, CataMines]
+
+commands:
+  blockreset:
+    description: Block reset command
+    usage: /<command> <now|stats|time|interval|reload>
+    aliases: [breset, vreset]
+
+permissions:
+  varablockreset.admin:
+    description: All /blockreset subcommands
+    default: op
+  varablockreset.break.bypass:
+    description: Can break any block (not only player-placed blocks and mine blocks)
+    default: false
+  varablockreset.permanent:
+    description: Block changes are part of the map (never reset), in any gamemode
+    default: false
